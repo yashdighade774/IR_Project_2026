@@ -1,0 +1,6 @@
+.venv/
+# the fine-tuned model is too big for GitHub, train_dense_model.py rebuilds it
+models/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
