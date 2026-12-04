@@ -72,7 +72,7 @@ if __name__ == "__main__":
     print("Step 4: cross-encoder re-ranking")
     reranked = CrossEncoderReranker(papers, args.reranker_model).rerank(queries, fused, depth=args.rerank_depth)
 
-    # fusion is final, rest are abaltions
+    # fusion is final, rest are ablations
     systems = {"bm25": bm25_ranks, "dense": dense_ranks, "predictions": fused, "rerank": reranked}
     for name, ranks in systems.items():
         save_preds(tweets, ranks, os.path.join(args.output_folder, f"{args.split}_{name}.tsv"))
