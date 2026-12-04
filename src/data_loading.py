@@ -12,7 +12,7 @@ TWEET_FILE_NAMES = {
 }
 
 
-def load_paper_collection(data_folder):
+def load_papers(data_folder):
     papers = pd.read_pickle(os.path.join(data_folder, COLLECTION_FILE_NAME))
     papers = papers.reset_index(drop=True)
     papers["cord_uid"] = papers["cord_uid"].astype(str)
