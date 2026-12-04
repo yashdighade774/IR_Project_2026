@@ -68,15 +68,16 @@ We ran everything on a laptop with an NVIDIA RTX 3050 (4 GB). It also runs on CP
    (On Linux or Colab: `source .venv/bin/activate`.)
 
 2. Install PyTorch with GPU support first, then the rest of the requirements:
+   Please Note that the pip command given below installs the cuda enabeld torch for our laptop ,different device may have different version of cuda enabled torch but CUDA torch is required due to enormous runtime on torch which works on CPU.
 
    ```
    pip install torch --index-url https://download.pytorch.org/whl/cu126
    pip install -r requirements.txt
    ```
 
-3. The data is already in the repo, in `data/` (see `data/README.md` for the list), so there is nothing to download.
+4. The data is already in the repo, in `data/` (see `data/README.md` for the list), so there is nothing to download.
 
-4. Fine-tune the dense retriever on train. You need this before running the pipeline. The fine-tuned model is about 90 MB, which is too big for us to push to GitHub, so it is not in the repo. This command trains it again and saves it to `models/dense_finetuned`, which is where the other scripts look for it:
+5. Fine-tune the dense retriever on train. You need this before running the pipeline. The fine-tuned model is about 90 MB, which is too big for us to push to GitHub, so it is not in the repo. This command trains it again and saves it to `models/dense_finetuned`, which is where the other scripts look for it:
 
    ```
    python train_dense_model.py --epochs 1 --batch_size 32 --learning_rate 2e-5 --seed 42
@@ -84,13 +85,13 @@ We ran everything on a laptop with an NVIDIA RTX 3050 (4 GB). It also runs on CP
 
    We used exactly these settings and seed for our results. GPU training is not fully deterministic, so the dense and fusion scores can come out very slightly different from our table, but they should be very close. Our own prediction files are in `predictions/` to compare against.
 
-5. (Optional) Redo the tuning on dev. It prints the dev score of every setting we tried. The best ones are already the defaults in `run_pipeline.py`:
+6. (Optional) Redo the tuning on dev. It prints the dev score of every setting we tried. The best ones are already the defaults in `run_pipeline.py`:
 
    ```
    python tune_on_dev.py
    ```
 
-6. Run the pipeline on dev and on test. These are the best settings from the grid search (also the defaults in `run_pipeline.py`), all our results use them:
+7. Run the pipeline on dev and on test. These are the best settings from the grid search (also the defaults in `run_pipeline.py`), all our results use them:
 
    ```
    python run_pipeline.py --split dev --bm25_k1 0.9 --bm25_b 0.9 --candidates_per_retriever 200 --rrf_k 10 --rerank_depth 5
@@ -99,13 +100,13 @@ We ran everything on a laptop with an NVIDIA RTX 3050 (4 GB). It also runs on CP
 
    Each run writes four prediction files to `predictions/`, one per row of the results table: `<split>_bm25.tsv`, `<split>_dense.tsv`, `<split>_predictions.tsv` (the final system, BM25 + dense with RRF) and `<split>_rerank.tsv` (final system + re-ranking).
 
-7. Score on dev:
+8. Score on dev:
 
    ```
    python evaluate_4b.py --gold data/subtask4b_query_tweets_dev.tsv --pred predictions/dev_predictions.tsv
    ```
 
-8. Score on test (only once, at the end):
+9. Score on test (only once, at the end):
 
    ```
    python evaluate_4b.py --gold data/subtask4b_query_tweets_test_gold.tsv --pred predictions/test_predictions.tsv
