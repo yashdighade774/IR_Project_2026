@@ -6,7 +6,7 @@ from sentence_transformers import (
     SentenceTransformerTrainingArguments,
     losses,
 )
-from sentence_transformers.training_args import BatchSamplers
+from sentence_transformers.sentence_transformer.training_args import BatchSamplers
 
 
 class DenseRetriever:
@@ -17,7 +17,7 @@ class DenseRetriever:
 
         # normalized, so dot = cosine
         self.doc_emb = self.model.encode(
-            papers["text"].tolist(),
+            papers["paper_text"].tolist(),
             batch_size=batch_size,
             normalize_embeddings=True,
             show_progress_bar=True,
@@ -37,7 +37,7 @@ class DenseRetriever:
 
 
 def fine_tune(base_model, train_tweets, papers, out_dir, epochs=1, batch_size=32, lr=2e-5, seed=42):
-    text_by_id = dict(zip(papers["cord_uid"], papers["text"]))
+    text_by_id = dict(zip(papers["cord_uid"], papers["paper_text"]))
     train_data = Dataset.from_dict(
         {
             "tweet": train_tweets["tweet_text"].tolist(),
@@ -54,8 +54,8 @@ def fine_tune(base_model, train_tweets, papers, out_dir, epochs=1, batch_size=32
         num_train_epochs=epochs,
         per_device_train_batch_size=batch_size,
         learning_rate=lr,
-        warmup_ratio=0.1,
-        # no dupicate papers in a batch
+        warmup_steps=0.1,  # a float is a ratio in transformers v5 (10% warmup)
+        # no duplicate papers in a batch
         batch_sampler=BatchSamplers.NO_DUPLICATES,
         seed=seed,
         save_strategy="no",
