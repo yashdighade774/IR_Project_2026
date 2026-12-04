@@ -59,6 +59,7 @@ This project uses most of the ad hoc retrieval part of the course. BM25 comes fr
 We ran everything on a laptop with an NVIDIA RTX 3050 (4 GB). It also runs on CPU, just a lot slower.
 
 1. Create a virtual environment and activate it:
+  (V.V Important !!)  Please create the Venv inside the folder where you will run the training commands and install all necessary modules in that folder itself.
 
    ```
    python -m venv .venv
@@ -67,8 +68,9 @@ We ran everything on a laptop with an NVIDIA RTX 3050 (4 GB). It also runs on CP
 
    (On Linux or Colab: `source .venv/bin/activate`.)
 
-2. Install PyTorch with GPU support first, then the rest of the requirements:
+3. Install PyTorch with GPU support first, then the rest of the requirements:
    Please Note that the pip command given below installs the cuda enabeld torch for our laptop ,different device may have different version of cuda enabled torch but CUDA torch is required due to enormous runtime on torch which works on CPU.
+
 
    ```
    pip install torch --index-url https://download.pytorch.org/whl/cu126
