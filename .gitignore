@@ -1,5 +1,5 @@
 .venv/
-# the fine-tuned model is too big for GitHub, train_dense_model.py rebuilds it
+# fine-tuned model, too big
 models/
 __pycache__/
 *.pyc
